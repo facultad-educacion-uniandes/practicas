@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lugares de práctica | Facultad de Educación</title>
+  <meta name="description" content="Consulta lugares de práctica para estudiantes de licenciaturas de la Facultad de Educación." />
+  <style>
+    :root {
+      --green:#05b35c;
+      --green-dark:#007a3d;
+      --ink:#10231b;
+      --muted:#607166;
+      --bg:#f4f8f5;
+      --card:#ffffff;
+      --line:#dbe7de;
+      --soft:#e8f7ef;
+      --yellow:#fff4d8;
+      --blue:#e9f2ff;
+      --shadow: 0 16px 40px rgba(16,35,27,.10);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+    a { color: inherit; }
+    .hero {
+      position:relative; overflow:hidden; padding:54px 24px 32px;
+      background: radial-gradient(circle at top right, rgba(5,179,92,.22), transparent 38%), linear-gradient(135deg,#0b2e20 0%, #0f5634 58%, #05b35c 100%);
+      color:white;
+    }
+    .hero::after { content:""; position:absolute; width:390px; height:390px; border:38px solid rgba(255,255,255,.11); border-radius:50%; right:-140px; bottom:-190px; }
+    .wrap { max-width:1180px; margin:0 auto; position:relative; z-index:1; }
+    .eyebrow { display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); font-size:14px; }
+    h1 { margin:24px 0 14px; font-size: clamp(34px, 5vw, 64px); line-height:1; letter-spacing:-.05em; max-width:880px; }
+    .lead { max-width:760px; font-size: clamp(17px, 2vw, 21px); line-height:1.45; color:rgba(255,255,255,.88); margin:0; }
+    .stats { display:grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap:14px; margin-top:34px; }
+    .stat { background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.18); padding:18px; border-radius:20px; backdrop-filter: blur(10px); }
+    .stat strong { font-size:32px; display:block; line-height:1; }
+    .stat span { font-size:13px; color:rgba(255,255,255,.78); }
+    main { padding:24px; }
+    .panel { margin:-48px auto 24px; max-width:1180px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow: var(--shadow); position:relative; z-index:3; overflow:hidden; }
+    .filters { display:grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap:12px; padding:18px; border-bottom:1px solid var(--line); }
+    .field { position:relative; }
+    label { display:block; font-size:12px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin:0 0 6px; }
+    input, select { width:100%; border:1px solid var(--line); border-radius:14px; padding:13px 14px; font-size:15px; color:var(--ink); background:#fff; outline:none; }
+    input:focus, select:focus { border-color:var(--green); box-shadow:0 0 0 4px rgba(5,179,92,.12); }
+    .actions { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 18px; background:#fbfdfb; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+    .pillbar { display:flex; gap:8px; flex-wrap:wrap; }
+    .pill { border:1px solid var(--line); background:#fff; padding:9px 12px; border-radius:999px; font-size:14px; cursor:pointer; }
+    .pill.active { background:var(--ink); color:white; border-color:var(--ink); }
+    .count { color:var(--muted); font-size:14px; }
+    .view-toggle { display:flex; gap:8px; }
+    button { border:0; border-radius:999px; padding:10px 14px; background:var(--soft); color:var(--green-dark); font-weight:700; cursor:pointer; }
+    button.secondary { background:#fff; border:1px solid var(--line); color:var(--ink); }
+    .content { padding:18px; }
+    .cards { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:16px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:22px; padding:18px; display:flex; flex-direction:column; min-height:270px; transition:.18s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow:0 14px 32px rgba(16,35,27,.12); border-color:#b8d8c3; }
+    .topline { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+    .badge { display:inline-flex; align-items:center; padding:7px 9px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; }
+    .badge.publico { background:var(--blue); color:#1d4d8f; }
+    .badge.privado { background:var(--soft); color:var(--green-dark); }
+    .badge.porconfirmar { background:var(--yellow); color:#806000; }
+    h2 { font-size:20px; line-height:1.12; margin:10px 0 8px; letter-spacing:-.02em; }
+    .type { color:var(--muted); font-weight:700; font-size:14px; margin-bottom:14px; }
+    .info { display:grid; gap:10px; margin-top:auto; }
+    .row { display:grid; grid-template-columns: 82px 1fr; gap:10px; font-size:14px; line-height:1.35; }
+    .row b { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+    .maplink { margin-top:16px; display:inline-flex; justify-content:center; text-decoration:none; width:100%; border-radius:14px; padding:12px 14px; background:var(--ink); color:white; font-weight:800; }
+    .warning { margin-top:12px; background:var(--yellow); color:#6d5300; padding:10px 12px; border-radius:14px; font-size:13px; }
+    .tableView { display:none; overflow:auto; border:1px solid var(--line); border-radius:18px; }
+    table { width:100%; border-collapse:collapse; min-width:900px; background:white; }
+    th,td { padding:13px 14px; border-bottom:1px solid var(--line); text-align:left; font-size:14px; vertical-align:top; }
+    th { position:sticky; top:0; background:#f7fbf8; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-size:12px; z-index:1; }
+    .empty { display:none; padding:42px; text-align:center; background:#fff; border:1px dashed #b9cec0; border-radius:20px; color:var(--muted); }
+    .guide { max-width:1180px; margin:24px auto; display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+    .guide section { background:white; border:1px solid var(--line); border-radius:22px; padding:22px; }
+    .guide h3 { margin:0 0 10px; font-size:20px; }
+    .guide p, .guide li { color:var(--muted); line-height:1.5; }
+    .guide ul { padding-left:18px; margin-bottom:0; }
+    footer { max-width:1180px; margin:0 auto; padding:18px 0 36px; color:var(--muted); font-size:13px; }
+    @media (max-width: 920px) { .filters { grid-template-columns:1fr 1fr; } .cards { grid-template-columns:repeat(2,1fr); } .stats { grid-template-columns:repeat(2,1fr); } .guide { grid-template-columns:1fr; } }
+    @media (max-width: 620px) { .filters { grid-template-columns:1fr; } .cards { grid-template-columns:1fr; } .stats { grid-template-columns:1fr 1fr; } .hero { padding-top:36px; } main { padding:14px; } .panel { margin-top:-30px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Facultad de Educación · Licenciaturas · Prácticas 2026-10</div>
+      <h1>Explora y compara tus lugares de práctica</h1>
+      <p class="lead">Una guía rápida para revisar instituciones disponibles, tipo de experiencia, ubicación, sede y sector antes de elegir dónde realizar la práctica del semestre.</p>
+      <div class="stats" aria-label="Resumen de lugares de práctica">
+        <div class="stat"><strong id="statTotal">46</strong><span>Lugares registrados</span></div>
+        <div class="stat"><strong>30</strong><span>Privados</span></div>
+        <div class="stat"><strong>16</strong><span>Públicos</span></div>
+        <div class="stat"><strong>23</strong><span>Localidades / municipios</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="Buscador de lugares de práctica">
+      <div class="filters">
+        <div class="field">
+          <label for="search">Buscar</label>
+          <input id="search" type="search" placeholder="Nombre, dirección, localidad o sede…" />
+        </div>
+        <div class="field">
+          <label for="tipo">Tipo</label>
+          <select id="tipo"><option value="">Todos</option></select>
+        </div>
+        <div class="field">
+          <label for="sector">Sector</label>
+          <select id="sector"><option value="">Todos</option></select>
+        </div>
+        <div class="field">
+          <label for="localidad">Ubicación</label>
+          <select id="localidad"><option value="">Todas</option></select>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="pillbar" aria-label="Filtros rápidos">
+          <button class="pill active" data-quick="">Todos</button>
+          <button class="pill" data-quick="Jardín infantil">Jardines</button>
+          <button class="pill" data-quick="Colegio">Colegios</button>
+          <button class="pill" data-quick="Público">Públicos</button>
+          <button class="pill" data-quick="Privado">Privados</button>
+        </div>
+        <div class="view-toggle">
+          <button id="cardBtn">Tarjetas</button>
+          <button id="tableBtn" class="secondary">Tabla</button>
+        </div>
+        <div class="count" id="resultCount"></div>
+      </div>
+      <div class="content">
+        <div class="empty" id="empty">No hay resultados con esos filtros. Prueba limpiando la búsqueda o cambiando la ubicación.</div>
+        <div class="cards" id="cards"></div>
+        <div class="tableView" id="tableView">
+          <table>
+            <thead><tr><th>Lugar</th><th>Tipo / nivel</th><th>Dirección</th><th>Ubicación</th><th>Sede</th><th>Sector</th><th>Mapa</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="guide">
+      <section>
+        <h3>Cómo usar esta guía</h3>
+        <ul>
+          <li>Busca por nombre de colegio, jardín, localidad, sede o dirección.</li>
+          <li>Filtra por jardines, colegios, sector público/privado o ubicación.</li>
+          <li>Abre “Ver ubicación” para revisar el punto en Google Maps antes de priorizar opciones.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Antes de escoger</h3>
+        <p>Revisa tiempos de desplazamiento, tipo de institución, nivel educativo y disponibilidad definida por la coordinación de prácticas. Los registros marcados como “por confirmar” requieren validación antes de tomar una decisión final.</p>
+      </section>
+    </div>
+  </main>
+  <footer>Fuente: archivo “Direcciones actuales de colegios de prácticas 202610”. Página estática generada para consulta interna. Última versión: 2026-10.</footer>
+
+<script>
+const lugares = [{"id": 1, "nombre": "aeioTU Salitre", "tipo": "Jardín infantil", "nivel": "Jardines", "direccion": "Cra 72B #23f-58, Salitre", "localidad": "Fontibón", "sede": "Salitre", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=aeioTU+Salitre+Cra+72B+%2323f-58%2C+Salitre+Fontib%C3%B3n+Salitre+Colombia"}, {"id": 2, "nombre": "aeioTU Pasadena", "tipo": "Jardín infantil", "nivel": "Jardines", "direccion": "Cl. 115 #50 - 83, Suba", "localidad": "Suba", "sede": "Pasadena", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=aeioTU+Pasadena+Cl.+115+%2350+-+83%2C+Suba+Suba+Pasadena+Colombia"}, {"id": 3, "nombre": "Arca de Noé", "tipo": "Jardín infantil", "nivel": "Jardines", "direccion": "Calle 70A No. 10 - 03", "localidad": "Chapinero", "sede": "Por confirmar", "sector": "Privado", "missing": ["sede"], "maps": "https://www.google.com/maps/search/?api=1&query=Arca+de+No%C3%A9+Calle+70A+No.+10+-+03+Chapinero+Por+confirmar+Colombia"}, {"id": 4, "nombre": "Cafetal", "tipo": "Colegio", "nivel": "Primaria-Secundaria", "direccion": "Diagonal 3 Sur # 14C-133, Vereda Canelón, sector Río Frío La Florida", "localidad": "Cajicá", "sede": "Cajicá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Cafetal+Diagonal+3+Sur+%23+14C-133%2C+Vereda+Canel%C3%B3n%2C+sector+R%C3%ADo+Fr%C3%ADo+La+Florida+Cajic%C3%A1+Cajic%C3%A1+Colombia"}, {"id": 5, "nombre": "Colegio Bilingüe Real Americano", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Secundaria", "direccion": "Tenjo Kilometro 7 Vereda Charcal", "localidad": "Tenjo", "sede": "Tenjo", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Colegio+Biling%C3%BCe+Real+Americano+Tenjo+Kilometro+7+Vereda+Charcal+Tenjo+Tenjo+Colombia"}, {"id": 6, "nombre": "Colegio Bilingüe Real Americano", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Secundaria", "direccion": "Calle 55# 74A-51", "localidad": "Normandía", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Colegio+Biling%C3%BCe+Real+Americano+Calle+55%23+74A-51+Normand%C3%ADa+Bogot%C3%A1+Colombia"}, {"id": 7, "nombre": "Ekirayá", "tipo": "Jardín infantil", "nivel": "Jardines", "direccion": "I-50 #1, La Calera", "localidad": "La Calera", "sede": "Calera", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Ekiray%C3%A1+I-50+%231%2C+La+Calera+La+Calera+Calera+Colombia"}, {"id": 8, "nombre": "Gimnasio Alessandro Volta", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Cll. 119 No. 4-79", "localidad": "Usaquén", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Gimnasio+Alessandro+Volta+Cll.+119+No.+4-79+Usaqu%C3%A9n+Bogot%C3%A1+Colombia"}, {"id": 9, "nombre": "Gimnasio Femenino", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Ak 7 #128-40", "localidad": "Usaquén", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Gimnasio+Femenino+Ak+7+%23128-40+Usaqu%C3%A9n+Bogot%C3%A1+Colombia"}, {"id": 10, "nombre": "Gimnasio Moderno", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Carrera 9 # 74 - 99", "localidad": "Chapinero", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Gimnasio+Moderno+Carrera+9+%23+74+-+99+Chapinero+Bogot%C3%A1+Colombia"}, {"id": 11, "nombre": "José Acevedo y Gómez", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Sede principal: Kr. 9B Este # 28-81 Sur Sede Ramajal: Calle 30A Sur # 9A-78 Este", "localidad": "San Cristóbal", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Jos%C3%A9+Acevedo+y+G%C3%B3mez+Sede+principal%3A+Kr.+9B+Este+%23+28-81+Sur+Sede+Ramajal%3A+Calle+30A+Sur+%23+9A-78+Este+San+Crist%C3%B3bal+Bogot%C3%A1+Colombia"}, {"id": 12, "nombre": "Liceo VAL", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 71 C No. 51 - 31", "localidad": "Barrios Unidos - Centro Norte", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Liceo+VAL+Calle+71+C+No.+51+-+31+Barrios+Unidos+-+Centro+Norte+Bogot%C3%A1+Colombia"}, {"id": 13, "nombre": "los Nogales", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Cl. 202 #56-50", "localidad": "Norte", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=los+Nogales+Cl.+202+%2356-50+Norte+Bogot%C3%A1+Colombia"}, {"id": 14, "nombre": "Marymount", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Cl 169B # 74A-02", "localidad": "Suba", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Marymount+Cl+169B+%23+74A-02+Suba+Bogot%C3%A1+Colombia"}, {"id": 15, "nombre": "Melanie Klain", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 7a Bis #72b-30", "localidad": "Castilla", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Melanie+Klain+Calle+7a+Bis+%2372b-30+Castilla+Bogot%C3%A1+Colombia"}, {"id": 16, "nombre": "Melanie Klain", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Carrera 2E #0-30", "localidad": "Mosquera", "sede": "Mosquera", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Melanie+Klain+Carrera+2E+%230-30+Mosquera+Mosquera+Colombia"}, {"id": 17, "nombre": "Origami Garabatos", "tipo": "Jardín infantil", "nivel": "Jardines", "direccion": "Cl. 101 #No. 19A - 28", "localidad": "Usaquén", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Origami+Garabatos+Cl.+101+%23No.+19A+-+28+Usaqu%C3%A9n+Bogot%C3%A1+Colombia"}, {"id": 18, "nombre": "Origami 90", "tipo": "Jardín infantil", "nivel": "Jardines", "direccion": "Cra. 13a # 90-55", "localidad": "Chapinero", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Origami+90+Cra.+13a+%23+90-55+Chapinero+Bogot%C3%A1+Colombia"}, {"id": 19, "nombre": "Origami Mazuren", "tipo": "Jardín infantil", "nivel": "Jardines", "direccion": "Cl. 153 #No. 50 – 95", "localidad": "Suba", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Origami+Mazuren+Cl.+153+%23No.+50+%E2%80%93+95+Suba+Bogot%C3%A1+Colombia"}, {"id": 20, "nombre": "Origami Mi Pequeño Mundo", "tipo": "Jardín infantil", "nivel": "Jardines", "direccion": "Cl. 131 #77-04", "localidad": "Suba", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Origami+Mi+Peque%C3%B1o+Mundo+Cl.+131+%2377-04+Suba+Bogot%C3%A1+Colombia"}, {"id": 21, "nombre": "Origami Nogal", "tipo": "Jardín infantil", "nivel": "Jardines", "direccion": "Cl. 77 #8-31", "localidad": "Chapinero", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Origami+Nogal+Cl.+77+%238-31+Chapinero+Bogot%C3%A1+Colombia"}, {"id": 22, "nombre": "Origami", "tipo": "Jardín infantil", "nivel": "Jardines", "direccion": "Diagonal 35 No. 5ª – 40", "localidad": "Santa Fe", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Origami+Diagonal+35+No.+5%C2%AA+%E2%80%93+40+Santa+Fe+Bogot%C3%A1+Colombia"}, {"id": 23, "nombre": "Colegio Santa Francisca Romana - Pachas", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Cl. 151 #16 40", "localidad": "Usaquén", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Francisca+Romana+-+Pachas+Cl.+151+%2316+40+Usaqu%C3%A9n+Bogot%C3%A1+Colombia"}, {"id": 24, "nombre": "Parcelas de Cota", "tipo": "Colegio", "nivel": "Primaria-Bachillerato", "direccion": "Vía Parcelas-Cota / Vereda Parcelas", "localidad": "Cota", "sede": "Cota", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Parcelas+de+Cota+V%C3%ADa+Parcelas-Cota+%2F+Vereda+Parcelas+Cota+Cota+Colombia"}, {"id": 25, "nombre": "Qualia", "tipo": "Colegio", "nivel": "Primaria-Bachillerato", "direccion": "Cra. 9b #134b-35", "localidad": "Usaquén", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Qualia+Cra.+9b+%23134b-35+Usaqu%C3%A9n+Bogot%C3%A1+Colombia"}, {"id": 26, "nombre": "San Bartolomé", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Cra. 5 #33B-80", "localidad": "Usaquén", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=San+Bartolom%C3%A9+Cra.+5+%2333B-80+Usaqu%C3%A9n+Bogot%C3%A1+Colombia"}, {"id": 27, "nombre": "San Bernardo de La Salle", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 2 No. 12 – 39", "localidad": "Candelaria", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=San+Bernardo+de+La+Salle+Calle+2+No.+12+%E2%80%93+39+Candelaria+Bogot%C3%A1+Colombia"}, {"id": 28, "nombre": "San Francisco de Asís", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Cl. 186 #7-52", "localidad": "Mártires", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=San+Francisco+de+As%C3%ADs+Cl.+186+%237-52+M%C3%A1rtires+Bogot%C3%A1+Colombia"}, {"id": 29, "nombre": "The English School", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 170 # 15-68", "localidad": "Usaquén", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=The+English+School+Calle+170+%23+15-68+Usaqu%C3%A9n+Bogot%C3%A1+Colombia"}, {"id": 30, "nombre": "Tilatá", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Km. 9 vía Bogotá - La Calera, sobre la vía principal", "localidad": "La Calera", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Tilat%C3%A1+Km.+9+v%C3%ADa+Bogot%C3%A1+-+La+Calera%2C+sobre+la+v%C3%ADa+principal+La+Calera+Bogot%C3%A1+Colombia"}, {"id": 31, "nombre": "Silveria Espinosa de Rendón", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Carrera 58 # 9-51", "localidad": "Puente Aranda", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Silveria+Espinosa+de+Rend%C3%B3n+Carrera+58+%23+9-51+Puente+Aranda+Bogot%C3%A1+Colombia"}, {"id": 32, "nombre": "Gimnasio Colombo Británico", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Costado sur-occidental Aeropuerto Guaymaral / Guaymaral", "localidad": "Suba", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Gimnasio+Colombo+Brit%C3%A1nico+Costado+sur-occidental+Aeropuerto+Guaymaral+%2F+Guaymaral+Suba+Bogot%C3%A1+Colombia"}, {"id": 33, "nombre": "Colegio Heladia Mejía I.E.D.", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 65 # 15A-04", "localidad": "Barrios Unidos", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Colegio+Heladia+Mej%C3%ADa+I.E.D.+Calle+65+%23+15A-04+Barrios+Unidos+Bogot%C3%A1+Colombia"}, {"id": 34, "nombre": "Colegio Emilio VALenzuela", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Carrera 68 # 180-45", "localidad": "Suba", "sede": "Bogotá", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Colegio+Emilio+VALenzuela+Carrera+68+%23+180-45+Suba+Bogot%C3%A1+Colombia"}, {"id": 35, "nombre": "Gimnasio Campestre Reino Británico", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Km. 7 vía Siberia–Tenjo, Vereda El Chacal", "localidad": "Tenjo", "sede": "Tenjo", "sector": "Privado", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Gimnasio+Campestre+Reino+Brit%C3%A1nico+Km.+7+v%C3%ADa+Siberia%E2%80%93Tenjo%2C+Vereda+El+Chacal+Tenjo+Tenjo+Colombia"}, {"id": 36, "nombre": "Alianza Educativa - Santiago de las Atalayas", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 59C Sur # 89B-45", "localidad": "Bosa", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Alianza+Educativa+-+Santiago+de+las+Atalayas+Calle+59C+Sur+%23+89B-45+Bosa+Bogot%C3%A1+Colombia"}, {"id": 37, "nombre": "Alianza Educativa - La Giralda", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 1 No. 3-60", "localidad": "Santa Fe", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Alianza+Educativa+-+La+Giralda+Calle+1+No.+3-60+Santa+Fe+Bogot%C3%A1+Colombia"}, {"id": 38, "nombre": "Alianza Educativa - Jaime Garzón", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 85A No. 49-45 Sur", "localidad": "Kennedy", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Alianza+Educativa+-+Jaime+Garz%C3%B3n+Calle+85A+No.+49-45+Sur+Kennedy+Bogot%C3%A1+Colombia"}, {"id": 39, "nombre": "Alianza Educativa - IED Argelia", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 63 Sur # 81A-30", "localidad": "Bosa", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Alianza+Educativa+-+IED+Argelia+Calle+63+Sur+%23+81A-30+Bosa+Bogot%C3%A1+Colombia"}, {"id": 40, "nombre": "Alianza Educativa - Miravalle", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 75A Sur No. 14P-15", "localidad": "Usme", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Alianza+Educativa+-+Miravalle+Calle+75A+Sur+No.+14P-15+Usme+Bogot%C3%A1+Colombia"}, {"id": 41, "nombre": "Alianza Educativa - Jorge Isaacs", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Carrera 92 # 73-50 Sur", "localidad": "Bosa", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Alianza+Educativa+-+Jorge+Isaacs+Carrera+92+%23+73-50+Sur+Bosa+Bogot%C3%A1+Colombia"}, {"id": 42, "nombre": "Alianza Educativa - las Margaritas", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Carrera 88C # 43-53 Sur", "localidad": "Kennedy", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Alianza+Educativa+-+las+Margaritas+Carrera+88C+%23+43-53+Sur+Kennedy+Bogot%C3%A1+Colombia"}, {"id": 43, "nombre": "Alianza Educativa - el Nogal IED", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Transversal 54 # 71-09 Sur", "localidad": "Ciudad Bolívar", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Alianza+Educativa+-+el+Nogal+IED+Transversal+54+%23+71-09+Sur+Ciudad+Bol%C3%ADvar+Bogot%C3%A1+Colombia"}, {"id": 44, "nombre": "Alianza Educativa - Ciudad Chengdu IED", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 79 Sur # 8-50 Este", "localidad": "Usme", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Alianza+Educativa+-+Ciudad+Chengdu+IED+Calle+79+Sur+%23+8-50+Este+Usme+Bogot%C3%A1+Colombia"}, {"id": 45, "nombre": "Alianza Educativa - Laurel de Cera IED", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 85 Sur # 94-75", "localidad": "Bosa", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Alianza+Educativa+-+Laurel+de+Cera+IED+Calle+85+Sur+%23+94-75+Bosa+Bogot%C3%A1+Colombia"}, {"id": 46, "nombre": "Alianza Educativa - Parques de Bogotá IED", "tipo": "Colegio", "nivel": "Preescolar-Primaria-Bachillerato", "direccion": "Calle 85 Sur # 94-55", "localidad": "Bosa", "sede": "Bogotá", "sector": "Público", "missing": [], "maps": "https://www.google.com/maps/search/?api=1&query=Alianza+Educativa+-+Parques+de+Bogot%C3%A1+IED+Calle+85+Sur+%23+94-55+Bosa+Bogot%C3%A1+Colombia"}];
+const filters = { search: document.getElementById('search'), tipo: document.getElementById('tipo'), sector: document.getElementById('sector'), localidad: document.getElementById('localidad') };
+const cards = document.getElementById('cards');
+const tbody = document.getElementById('tbody');
+const tableView = document.getElementById('tableView');
+const resultCount = document.getElementById('resultCount');
+const empty = document.getElementById('empty');
+let view = 'cards';
+function unique(key) { return [...new Set(lugares.map(x => x[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')); }
+function populate(select, values) { values.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=v; select.appendChild(o); }); }
+populate(filters.tipo, unique('tipo'));
+populate(filters.sector, unique('sector'));
+populate(filters.localidad, unique('localidad'));
+function normalize(s) { return (s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+function badgeClass(s) { return normalize(s).replace(/\s+/g,''); }
+function matchLugar(x) {
+  const q = normalize(filters.search.value);
+  const blob = normalize([x.nombre,x.tipo,x.nivel,x.direccion,x.localidad,x.sede,x.sector].join(' '));
+  return (!q || blob.includes(q)) && (!filters.tipo.value || x.tipo === filters.tipo.value) && (!filters.sector.value || x.sector === filters.sector.value) && (!filters.localidad.value || x.localidad === filters.localidad.value);
+}
+function render() {
+  const list = lugares.filter(matchLugar);
+  resultCount.textContent = `${list.length} de ${lugares.length} lugares`;
+  empty.style.display = list.length ? 'none' : 'block';
+  cards.style.display = view === 'cards' && list.length ? 'grid' : 'none';
+  tableView.style.display = view === 'table' && list.length ? 'block' : 'none';
+  cards.innerHTML = list.map(x => `
+    <article class="card">
+      <div class="topline"><span class="badge ${badgeClass(x.sector)}">${x.sector}</span><span class="badge ${badgeClass(x.tipo)}">${x.tipo}</span></div>
+      <h2>${x.nombre}</h2>
+      <div class="type">${x.nivel}</div>
+      <div class="info">
+        <div class="row"><b>Dirección</b><span>${x.direccion}</span></div>
+        <div class="row"><b>Ubicación</b><span>${x.localidad}</span></div>
+        <div class="row"><b>Sede</b><span>${x.sede}</span></div>
+      </div>
+      ${x.missing.length ? `<div class="warning">Falta por confirmar: ${x.missing.join(', ')}.</div>` : ''}
+      <a class="maplink" href="${x.maps}" target="_blank" rel="noopener">Ver ubicación</a>
+    </article>`).join('');
+  tbody.innerHTML = list.map(x => `<tr>
+    <td><strong>${x.nombre}</strong></td><td>${x.tipo}<br><span style="color:#607166">${x.nivel}</span></td><td>${x.direccion}</td><td>${x.localidad}</td><td>${x.sede}</td><td>${x.sector}</td><td><a href="${x.maps}" target="_blank" rel="noopener">Abrir mapa</a></td>
+  </tr>`).join('');
+}
+Object.values(filters).forEach(el => el.addEventListener('input', render));
+document.querySelectorAll('.pill').forEach(pill => pill.addEventListener('click', () => {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  const val = pill.dataset.quick;
+  filters.search.value=''; filters.tipo.value=''; filters.sector.value=''; filters.localidad.value='';
+  if (['Jardín infantil','Colegio'].includes(val)) filters.tipo.value = val;
+  if (['Público','Privado'].includes(val)) filters.sector.value = val;
+  render();
+}));
+document.getElementById('cardBtn').addEventListener('click', () => { view='cards'; document.getElementById('cardBtn').classList.remove('secondary'); document.getElementById('tableBtn').classList.add('secondary'); render(); });
+document.getElementById('tableBtn').addEventListener('click', () => { view='table'; document.getElementById('tableBtn').classList.remove('secondary'); document.getElementById('cardBtn').classList.add('secondary'); render(); });
+render();
+</script>
+</body>
+</html>
